@@ -1,0 +1,15 @@
+{
+  "extractedAt": "2026-12-05T22:53:07.355Z",
+  "sourceFile": "CAD_Inspector_BRep_V0.3.8.html",
+  "sourceBytes": 29086151,
+  "sourceSha256": "8c41f5446e475878c6d16bd8315fd4d81b6128f35e634d4677cf601b62700185",
+  "wasmBase64Chars": 28460736,
+  "workerChars": 320639,
+  "discardedLibraryChars": 281636,
+  "workerAppChars": 38207,
+  "workerSourceChars": 39045,
+  "markers": {
+    "libraryMarker": "// package/dist/occt-wasm.js",
+    "appMarker": "// CAD Inspector FIX6 - geometry worker."
+  }
+}

@@ -1,0 +1,23 @@
+# Dependencies and local toolchains
+node_modules/
+.tools/
+
+# Generated build outputs and release artifacts
+build/
+dist/
+baseline/
+
+# Local test data and temporary folders
+test/
+test-data/*.stp
+test-data/*.step
+test-data/*.stl
+*.stp
+*.step
+*.stl
+*.log
+*.tmp
+
+# Editor / OS files
+.DS_Store
+Thumbs.db

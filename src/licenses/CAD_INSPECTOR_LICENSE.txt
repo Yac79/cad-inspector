@@ -1,0 +1,115 @@
+CAD INSPECTOR COMMUNITY LICENSE 1.0
+(No-Sale + Fork Attribution + Branding)
+
+Copyright (c) 2026 Ya³c
+https://github.com/Yac79
+
+This license is source-available. It is not an OSI-approved open source
+license. It is intended to allow free use and free forks, including internal
+business use, while prohibiting sale, paid services, hosting and hardware
+bundling, and while requiring forks to rebrand and credit the original.
+
+1. DEFINITIONS
+
+"Software" means the CAD Inspector HTML application, its source code,
+documentation, visual design, text and assets, excluding Third-Party
+Components.
+
+"Fork" means any modified, adapted, translated, extended or derivative version
+of the Software, whether distributed or used only internally.
+
+"Third-Party Components" means third-party software included in or used by the
+Software, including Open CASCADE Technology (OCCT), occt-wasm and RapidJSON.
+Third-Party Components are governed by their own licenses, not by this license.
+
+"Sale" or "Commercialize" means selling, reselling, licensing for a fee,
+renting, leasing, distributing for consideration, or otherwise monetizing the
+Software or a Fork. It includes, without limitation:
+
+  (a) selling or reselling the Software or a Fork;
+  (b) paid support, consulting, implementation, customization or training
+      services whose value derives substantially from the Software;
+  (c) offering the Software or a Fork as a hosted, SaaS, cloud or managed
+      service;
+  (d) bundling the Software or a Fork with hardware or another product for
+      consideration;
+  (e) providing paid services to third parties where the Software or a Fork is
+      a material part of the service.
+
+"Internal Business Use" means use by an organization and its employees or
+contractors to support the organization's own products, operations and internal
+workflows, provided the Software is not sold, hosted, bundled, or used to
+provide paid services to third parties.
+
+"Donation" means a voluntary payment made without any goods, services or other
+consideration in return. A Donation is not a Sale.
+
+2. GRANT
+
+Subject to the conditions of this license, you are granted a worldwide,
+royalty-free, non-exclusive right to use, copy, modify, merge, publish,
+distribute and fork the Software, including for Internal Business Use.
+
+3. CONDITIONS
+
+3.1 Notices. You must retain this license, the copyright notice and all
+attribution notices in all copies and substantial portions of the Software and
+in any Fork.
+
+3.2 No Sale. You may not Sell or Commercialize the Software or any Fork.
+Donations are permitted.
+
+3.3 Internal Business Use. Internal Business Use is permitted. A company may
+use the Software to support its own business, including commercial engineering,
+design, manufacturing and inspection work, provided that the Software itself is
+not sold, hosted for third parties, bundled for consideration, or used to
+provide paid services to third parties.
+
+3.4 Fork Rebranding and Attribution. Any Fork, including a Fork used only
+internally and not distributed, must:
+
+  (a) use a different product name and a different logo from CAD Inspector;
+  (b) not use the name "CAD Inspector" or the CAD Inspector logo;
+  (c) include, in a reasonably visible place in its About/Information panel,
+      its documentation and its source code, the following notice:
+
+      "Based on CAD Inspector, originally created/crafted by Ya³c."
+      https://github.com/Yac79
+
+  (d) not state or imply that the Fork is the original Software or is endorsed
+      by Ya³c;
+  (e) be distributed, if at all, under this same license and without additional
+      or different terms.
+
+3.5 No Relicensing for Sale. A Fork may not be relicensed, sublicensed or
+distributed under terms that permit its Sale or Commercialization.
+
+3.6 Third-Party Components. This license does not grant any rights to
+Third-Party Components and does not limit any rights granted to you by their
+licenses. If this license conflicts with a Third-Party Component license, the
+Third-Party Component license controls for that component.
+
+3.7 No Trademark License. This license does not grant permission to use the
+CAD Inspector name or logo except as required for the attribution notice in
+Section 3.4(c). All trademark and branding rights remain with Ya³c.
+
+4. DISCLAIMER OF WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+5. TERMINATION
+
+Your rights under this license terminate automatically if you breach any of its
+conditions. On termination, you must stop using and distributing the Software
+and any Fork. Sections 3, 4 and 6 survive termination.
+
+6. GENERAL
+
+If any provision of this license is held unenforceable, the remaining provisions
+remain in effect. This license is the entire agreement concerning the Software
+and supersedes any prior agreement on the same subject.
