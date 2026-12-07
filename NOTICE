@@ -1,0 +1,21 @@
+CAD Inspector
+Original work created/crafted by Ya³c.
+https://github.com/Yac79
+
+This distribution includes:
+- CAD Inspector application code, under the CAD Inspector Community License 1.0
+  (No-Sale + Fork Attribution + Branding). See LICENSE.
+- OpenCASCADE Technology 8.0.2, under LGPL-2.1-only WITH
+  OCCT-exception-1.0. See licenses/OCCT_LGPL_21.txt and
+  licenses/OCCT_LGPL_EXCEPTION.txt.
+- occt-wasm 5.24.1: tooling MIT OR Apache-2.0; compiled WASM output
+  LGPL-2.1-only WITH OCCT-exception-1.0. See licenses/.
+- RapidJSON, under MIT. See licenses/LICENSE_RAPIDJSON.txt.
+
+Forks, including internal forks, must use a different name and logo and must
+include the notice:
+"Based on CAD Inspector, originally created/crafted by Ya³c."
+https://github.com/Yac79
+
+Source code for the application, the LGPL components and the build scripts:
+https://github.com/Yac79/cad-inspector
