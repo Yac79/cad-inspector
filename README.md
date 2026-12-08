@@ -1,6 +1,6 @@
 # CAD Inspector
 
-**CAD Inspector V0.8.1 Beta** — portable, offline STEP/STL inspection and
+**CAD Inspector V0.8.1** — portable, offline STEP/STL inspection and
 measurement in a single HTML file.
 
 ![CAD Inspector with dynamic sections and filled caps](docs/cad-inspector-sections.png)
@@ -11,12 +11,12 @@ account, an installer, a server, or an external CAD processing service.
 
 ## Download
 
-The latest beta build is available from the GitHub Releases page:
+The latest release is available from the GitHub Releases page:
 
 **https://github.com/Yac79/cad-inspector/releases/latest**
 
-Download `CAD_Inspector_V0.8.1.html` and open it directly in Chrome, Edge, or
-Brave. The HTML is self-contained and offline.
+Download `CAD_Inspector_V0.8.1.html` and open it directly in Chrome, Edge,
+Brave, or Firefox. The HTML is self-contained and offline.
 
 ## Features
 
@@ -35,13 +35,16 @@ Brave. The HTML is self-contained and offline.
 
 ## Browser support
 
-Verified locally on:
+Verified on:
 
-- Chrome 158
-- Edge 158
-- Brave 158 (Chromium)
+- Chrome 158 (Windows, automated matrix)
+- Edge 158 (Windows, automated matrix)
+- Brave 1.100.62 / Chromium 158.0.8127.108 (Windows automated matrix;
+  Linux Mint manual check)
+- Brave Origin 1.100.62 / Chromium 158.0.8127.108 (Linux Mint, manual check)
+- Firefox 161.0.1 (Linux Mint, manual check)
 
-Firefox and Safari are **not verified** and are not claimed compatible.
+Safari was not tested; no macOS compatibility claim is made.
 
 ## Build
 
@@ -68,7 +71,7 @@ npm run build:test
 
 The project includes production UI and rendering tests for WCS, sections, cap
 cut, Inspect, radius, angles, edges, STL, zoom, import quality and licenses,
-plus a Chrome/Edge/Brave browser matrix.
+plus a Chrome/Edge/Brave browser matrix and a manual Firefox check.
 
 Standard sample/STL validation:
 
@@ -107,7 +110,7 @@ The browser matrix expects locally installed Chrome, Edge and Brave; see
   warns that the feature works best on closed solids.
 - Independent STEP curves and measurement overlays are not clipped by sections.
 - `Cap cut` is display-only: caps are not selectable or measurable.
-- Firefox and Safari are unverified.
+- Safari was not tested; no macOS compatibility claim is made.
 - CAD Inspector is an inspection viewer, not a replacement for a complete CAD
   authoring system. Verify safety-critical or tolerance-sensitive dimensions in
   the original CAD system.

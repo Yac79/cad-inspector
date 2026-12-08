@@ -1,4 +1,4 @@
-# CAD Inspector - Build V0.8.1 Beta
+# CAD Inspector - Build V0.8.1
 
 Single-file, offline HTML build of CAD Inspector, with the OCCT kernel supplied
 by `occt-wasm`.
@@ -11,7 +11,7 @@ used for the current release.
 
 ## Target
 
-- App version: `0.8.1 BUILD1 Beta`
+- App version: `0.8.1 BUILD1 FINAL`
 - Kernel: OCCT `8.0.2`
 - Wrapper: `occt-wasm` `5.24.1`
 - Renderer: WebGL2
@@ -48,6 +48,7 @@ excluded from the repository via `.gitignore`.
 - Node.js 22+
 - npm
 - For the local browser matrix: Chrome, Edge and Brave installed
+- For the manual browser check: Firefox (tested with 161.0.1)
 - For optional large-model tests: a local STEP model, not distributed
 
 ## Build
@@ -123,8 +124,14 @@ browser matrix without the optional STEP pass.
 installed Chromium-based browsers. Default is headed with hardware rendering;
 `HEADLESS=1` switches to headless.
 
-Verified locally with Chrome, Edge and Brave. Firefox and Safari are not
-verified and no compatibility claim is made.
+Verified locally:
+
+- automated headed/headless matrix on Windows with Chrome 158, Edge 158 and
+  Brave 1.100.62 (Chromium 158.0.8127.108);
+- manual check on Linux Mint with the Release artifact using Brave 1.100.62,
+  Brave Origin 1.100.62 and Firefox 161.0.1.
+
+Safari was not tested; no macOS compatibility claim is made.
 
 ## Artifact
 
@@ -147,7 +154,7 @@ The license is source-available, not OSI-approved open source.
 
 ## Known limitations
 
-- Firefox and Safari are unverified.
+- Safari was not tested; no macOS compatibility claim is made.
 - The section cap assumes closed, consistently wound surfaces; open or
   non-manifold STL meshes can produce incomplete caps.
 - Independent STEP curves and measurement overlays are not clipped by section
