@@ -95,8 +95,6 @@ or a license.
 ## Known open points
 
 - Firefox and Safari are not installed locally and remain unverified.
-- The custom license and LGPL source/relinking statement should be reviewed
-  before public distribution.
 - Source code: https://github.com/Yac79/cad-inspector
 - Open/non-manifold meshes may need a future cap fallback or automatic
   detection.
