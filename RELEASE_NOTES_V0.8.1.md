@@ -1,4 +1,4 @@
-# CAD Inspector V0.8.1 Beta
+# CAD Inspector V0.8.1
 
 ## Platform
 
@@ -7,7 +7,7 @@
 - Renderer: **WebGL2**
 - Distribution: one self-contained offline HTML
 - Source repository: https://github.com/Yac79/cad-inspector
-- Status: **Beta / pre-release**
+- Status: **Stable**
 
 The public artifact name from this version onward is
 `CAD_Inspector_V0.8.1.html` (the historical `BRep` prefix is no longer used).
@@ -73,7 +73,10 @@ the rendering is identical to V0.8.0 clipping.
   screenshots or timings are published.
 - Reproducible build verified with
   `SOURCE_DATE_EPOCH=2026-12-07T00:00:00Z`.
-- Firefox and Safari remain **unverified**; no compatibility claim is made.
+- Manual validation on Linux Mint with the Release artifact: Brave 1.100.62
+  (Chromium 158.0.8127.108), Brave Origin 1.100.62 and Firefox 161.0.1;
+  the main workflows were exercised successfully.
+- Safari was not tested; no macOS compatibility claim is made.
 
 ## Artifact
 
@@ -81,7 +84,7 @@ the rendering is identical to V0.8.0 clipping.
 |---|---:|---|
 | `dist/CAD_Inspector_V0.8.1.html` | 29,212,098 | `faeb01d2720cdba3f88ba934accf5e7e7bd5fc8ec625698d886a13cbe0fe8339` |
 
-Only V0.8.1 Beta is published on GitHub. Earlier local build artifacts are
+Only V0.8.1 is published on GitHub. Earlier local build artifacts are
 kept in a private archive.
 
 ## Support
@@ -94,7 +97,7 @@ or a license.
 
 ## Known open points
 
-- Firefox and Safari are not installed locally and remain unverified.
+- Safari was not tested; no macOS compatibility claim is made.
 - Source code: https://github.com/Yac79/cad-inspector
 - Open/non-manifold meshes may need a future cap fallback or automatic
   detection.

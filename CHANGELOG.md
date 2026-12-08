@@ -3,7 +3,7 @@
 Feature-level history. Detailed internal test reports and model-specific
 benchmarks are kept private and are not part of the public repository.
 
-## V0.8.1 Beta
+## V0.8.1
 
 - Added global `Cap cut` with filled neutral-gray section faces.
 - Added stencil-buffer validation and graceful fallback when unavailable.
