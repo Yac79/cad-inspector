@@ -9,7 +9,7 @@ import { chromium } from "playwright-core";
 import { imageDiff, imageHiddenPoint, imageStats } from "./png-stats.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
-const htmlPath = path.resolve(root, process.argv[2] || "dist/CAD_Inspector_V0.8.1.html");
+const htmlPath = path.resolve(root, process.argv[2] || "dist/CAD_Inspector_V0.9.0.html");
 const stlPath = path.resolve(root, process.argv[3] || path.join(root, "..", "cad-portable", "samples", "cubo.stl"));
 const chromePath = process.env.BROWSER_PATH || "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe";
 

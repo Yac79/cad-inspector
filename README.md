@@ -1,6 +1,6 @@
 # CAD Inspector
 
-**CAD Inspector V0.8.1** — portable, offline STEP/STL inspection and
+**CAD Inspector V0.9.0** — portable, offline STEP/STL inspection and
 measurement in a single HTML file.
 
 ![CAD Inspector with dynamic sections and filled caps](docs/cad-inspector-sections.png)
@@ -15,7 +15,7 @@ The latest release is available from the GitHub Releases page:
 
 **https://github.com/Yac79/cad-inspector/releases/latest**
 
-Download `CAD_Inspector_V0.8.1.html` and open it directly in Chrome, Edge,
+Download `CAD_Inspector_V0.9.0.html` and open it directly in Chrome, Edge,
 Brave, or Firefox. The HTML is self-contained and offline.
 
 ## Features
@@ -26,6 +26,12 @@ Brave, or Firefox. The HTML is self-contained and offline.
 - Dynamic **Sections** on X/Y/Z with sliders, numeric input, step buttons and
   side flipping.
 - **Cap cut** for filled section faces, with a global on/off flag.
+- **Body translucency** with a global opacity slider and session-only per-body
+  overrides.
+- Dark or **white viewport background**; wireframe edges switch to black on
+  white.
+- **Export the current view as PNG**, including measurements and annotations.
+- Circle centers of B-Rep edges are selectable in **Measure Distance**.
 - Session-only World Coordinate System (WCS) with depth-tested and always-on-top
   modes.
 - Part Navigator, independent STEP curves, Fit, pan, rotate and zoom.
@@ -35,14 +41,14 @@ Brave, or Firefox. The HTML is self-contained and offline.
 
 ## Browser support
 
-Verified on:
+Automated V0.9.0 matrix:
 
-- Chrome 158 (Windows, automated matrix)
-- Edge 158 (Windows, automated matrix)
-- Brave 1.100.62 / Chromium 158.0.8127.108 (Windows automated matrix;
-  Linux Mint manual check)
-- Brave Origin 1.100.62 / Chromium 158.0.8127.108 (Linux Mint, manual check)
-- Firefox 161.0.1 (Linux Mint, manual check)
+- Chrome 158 (Windows)
+- Edge 158 (Windows)
+- Brave 1.100.62 / Chromium 158.0.8127.108 (Windows)
+
+Linux Mint manual checks were performed on V0.8.1 with Brave, Brave Origin
+and Firefox 161.0.1; the V0.9.0 re-check is pending.
 
 Safari was not tested; no macOS compatibility claim is made.
 
@@ -58,7 +64,7 @@ npm run build:final
 The final artifact is written to:
 
 ```text
-dist/CAD_Inspector_V0.8.1.html
+dist/CAD_Inspector_V0.9.0.html
 ```
 
 To build the test-hooks variant:
@@ -78,6 +84,8 @@ Standard sample/STL validation:
 ```powershell
 npm run test:ui:final
 npm run test:cap:final
+npm run test:distance:center
+npm run test:display
 npm run test:sections:final
 npm run test:sections:hooks
 npm run test:wcs:final
@@ -110,6 +118,12 @@ The browser matrix expects locally installed Chrome, Edge and Brave; see
   warns that the feature works best on closed solids.
 - Independent STEP curves and measurement overlays are not clipped by sections.
 - `Cap cut` is display-only: caps are not selectable or measurable.
+- Body translucency is an inspection aid, not physically sorted transparency;
+  overlapping translucent faces can show order-dependent artifacts.
+- The PNG export contains the 3D viewport and its annotations, not the
+  surrounding UI panels.
+- On a white background, independent STEP curves keep their CAD colors; some
+  light colors may have low contrast.
 - Safari was not tested; no macOS compatibility claim is made.
 - CAD Inspector is an inspection viewer, not a replacement for a complete CAD
   authoring system. Verify safety-critical or tolerance-sensitive dimensions in

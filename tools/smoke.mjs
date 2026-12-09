@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 /**
  * Browser smoke test for a built single-file CAD Inspector.
  *
@@ -12,7 +12,7 @@ import path from "node:path";
 import { chromium } from "playwright-core";
 
 const root = path.resolve(import.meta.dirname, "..");
-const htmlPath = path.resolve(root, process.argv[2] || "dist/CAD_Inspector_V0.8.1.html");
+const htmlPath = path.resolve(root, process.argv[2] || "dist/CAD_Inspector_V0.9.0.html");
 const stepPath = path.resolve(root, process.argv[3] || process.env.CAD_TEST_MODEL || "test-data/large-test-model.stp");
 const chromePath =
   process.env.BROWSER_PATH ||

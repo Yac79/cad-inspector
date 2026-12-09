@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 /**
  * Final UI regression using the test-hooks build.
  * Covers: independent line length, B-Rep face/edge distance, angle snap,
@@ -8,7 +8,7 @@ import path from "node:path";
 import { chromium } from "playwright-core";
 
 const root = path.resolve(import.meta.dirname, "..");
-const htmlPath = path.resolve(root, process.argv[2] || "build/archive/CAD_Inspector_V0.8.1_BUILD1_TEST.html");
+const htmlPath = path.resolve(root, process.argv[2] || "build/archive/CAD_Inspector_V0.9.0_BUILD1_TEST.html");
 const stlPath = path.resolve(
   process.argv[3] || path.join(root, "..", "cad-portable", "samples", "cubo.stl"),
 );
@@ -337,7 +337,7 @@ out.angleSnap = await page.evaluate(async () => {
   return { results, panel };
 });
 
-// V0.8.1 snap profiles: Inspect elements, Radius palette, Normal/world/direction.
+// V0.9.0 snap profiles: Inspect elements, Radius palette, Normal/world/direction.
 out.snapProfiles = await page.evaluate(async () => {
   const t = window.CADInspectorTest;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));

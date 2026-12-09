@@ -1,4 +1,4 @@
-# CAD Inspector - Build V0.8.1
+# CAD Inspector - Build V0.9.0
 
 Single-file, offline HTML build of CAD Inspector, with the OCCT kernel supplied
 by `occt-wasm`.
@@ -11,7 +11,7 @@ used for the current release.
 
 ## Target
 
-- App version: `0.8.1 BUILD1 FINAL`
+- App version: `0.9.0 BUILD1 FINAL`
 - Kernel: OCCT `8.0.2`
 - Wrapper: `occt-wasm` `5.24.1`
 - Renderer: WebGL2
@@ -37,7 +37,7 @@ NOTICE                 attribution and third-party summary
 README.md              project overview, download, build, support
 BUILD.md               this document
 CHANGELOG.md           feature history
-RELEASE_NOTES_V0.8.1.md
+RELEASE_NOTES_V0.9.0.md
 ```
 
 Generated artifacts, dependencies and local model fixtures are intentionally
@@ -61,7 +61,7 @@ npm run build:final
 Output:
 
 ```text
-dist/CAD_Inspector_V0.8.1.html
+dist/CAD_Inspector_V0.9.0.html
 ```
 
 The test-hooks build is produced with:
@@ -73,14 +73,14 @@ npm run build:test
 Output:
 
 ```text
-build/archive/CAD_Inspector_V0.8.1_BUILD1_TEST.html
+build/archive/CAD_Inspector_V0.9.0_BUILD1_TEST.html
 ```
 
 Each generated HTML has a `.sha256` sidecar. Use a fixed build timestamp for
 reproducibility:
 
 ```powershell
-$env:SOURCE_DATE_EPOCH = [DateTimeOffset]::Parse('2026-12-07T00:00:00Z').ToUnixTimeSeconds().ToString()
+$env:SOURCE_DATE_EPOCH = [DateTimeOffset]::Parse('2026-12-09T00:00:00Z').ToUnixTimeSeconds().ToString()
 npm run build:final
 ```
 
@@ -91,6 +91,8 @@ Two builds with the same `SOURCE_DATE_EPOCH` are byte-identical.
 ```powershell
 npm run test:ui:final
 npm run test:cap:final
+npm run test:distance:center
+npm run test:display
 npm run test:sections:final
 npm run test:sections:hooks
 npm run test:wcs:final
@@ -128,8 +130,9 @@ Verified locally:
 
 - automated headed/headless matrix on Windows with Chrome 158, Edge 158 and
   Brave 1.100.62 (Chromium 158.0.8127.108);
-- manual check on Linux Mint with the Release artifact using Brave 1.100.62,
-  Brave Origin 1.100.62 and Firefox 161.0.1.
+- manual check on Linux Mint with the V0.8.1 Release artifact using Brave
+  1.100.62, Brave Origin 1.100.62 and Firefox 161.0.1; the V0.9.0 manual
+  re-check is pending.
 
 Safari was not tested; no macOS compatibility claim is made.
 
@@ -137,7 +140,7 @@ Safari was not tested; no macOS compatibility claim is made.
 
 | File | Bytes | SHA256 |
 |---|---:|---|
-| `dist/CAD_Inspector_V0.8.1.html` | 29,212,098 | `faeb01d2720cdba3f88ba934accf5e7e7bd5fc8ec625698d886a13cbe0fe8339` |
+| `dist/CAD_Inspector_V0.9.0.html` | 29,227,538 | `30a26cbbdca8dda8cbbd646b22e321a868ae6d48cf8335aa9d1d037cc8c8ebcd` |
 
 The final artifact is distributed as a GitHub Release asset, not committed to
 the repository.
@@ -155,6 +158,10 @@ The license is source-available, not OSI-approved open source.
 ## Known limitations
 
 - Safari was not tested; no macOS compatibility claim is made.
+- Body translucency is not physically sorted; overlapping translucent faces can
+  show order-dependent artifacts.
+- The PNG export contains the 3D viewport and its annotations, not the UI
+  panels.
 - The section cap assumes closed, consistently wound surfaces; open or
   non-manifold STL meshes can produce incomplete caps.
 - Independent STEP curves and measurement overlays are not clipped by section

@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 /**
  * Build a single-file CAD Inspector HTML.
  *
@@ -12,7 +12,7 @@
  *
  * Usage:
  *   node tools/build.mjs --package occt-wasm --out dist/CAD_Inspector...html \
- *     --version 0.8.1 --build BUILD1 --stage FINAL --occt 8.0.2 --pkg-version 5.24.1
+ *     --version 0.9.0 --build BUILD1 --stage FINAL --occt 8.0.2 --pkg-version 5.24.1
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -24,8 +24,8 @@ const root = path.resolve(import.meta.dirname, "..");
 const { values } = parseArgs({
   options: {
     package: { type: "string", default: "occt-wasm" },
-    out: { type: "string", default: "dist/CAD_Inspector_V0.8.1.html" },
-    version: { type: "string", default: "0.8.1" },
+    out: { type: "string", default: "dist/CAD_Inspector_V0.9.0.html" },
+    version: { type: "string", default: "0.9.0" },
     build: { type: "string", default: "BUILD1" },
     stage: { type: "string", default: "FINAL" },
     occt: { type: "string", default: "8.0.2" },
@@ -149,7 +149,7 @@ if (version !== "0.3.8") {
   const replacements = [
     [
       "<title>CAD Inspector B-Rep 0.3.8 BUILD1 RC1</title>",
-      `<title>CAD Inspector B-Rep ${buildLabel}</title>`,
+      `<title>CAD Inspector ${buildLabel}</title>`,
     ],
     ["<small>B-Rep 0.3.8</small>", `<small>B-Rep ${version}</small>`],
     [

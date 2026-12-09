@@ -34,4 +34,6 @@ window.CADInspectorTest = {
   basis2,
   select,
   pick,
+  viewer090,
+  drawFrame,
 };

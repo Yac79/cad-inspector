@@ -1,8 +1,8 @@
-﻿import path from "node:path";
+import path from "node:path";
 import { chromium } from "playwright-core";
 
 const root = path.resolve(import.meta.dirname, "..");
-const htmlPath = process.argv[2] || path.join(root, "dist", "CAD_Inspector_V0.8.1.html");
+const htmlPath = process.argv[2] || path.join(root, "dist", "CAD_Inspector_V0.9.0.html");
 const chromePath = "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe";
 
 const browser = await chromium.launch({

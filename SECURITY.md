@@ -4,6 +4,7 @@
 
 | Version | Supported |
 | --- | --- |
+| 0.9.0 | Yes |
 | 0.8.1 | Yes |
 | Earlier versions | No |
 
