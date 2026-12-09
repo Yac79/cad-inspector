@@ -130,9 +130,9 @@ Verified locally:
 
 - automated headed/headless matrix on Windows with Chrome 158, Edge 158 and
   Brave 1.100.62 (Chromium 158.0.8127.108);
-- manual check on Linux Mint with the V0.8.1 Release artifact using Brave
-  1.100.62, Brave Origin 1.100.62 and Firefox 161.0.1; the V0.9.0 manual
-  re-check is pending.
+- manual check on Linux Mint with the V0.9.0 artifact using Brave 1.100.62,
+  Brave Origin 1.100.62 and Firefox 161.0.1; Circle center, Display, PNG
+  export and sections passed with no console errors.
 
 Safari was not tested; no macOS compatibility claim is made.
 
