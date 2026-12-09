@@ -67,9 +67,11 @@ Automated production tests:
 Additional checks:
 
 - Chrome/Edge/Brave headed matrix passed with no page or console errors;
+- manual validation on Linux Mint with the V0.9.0 artifact: Brave 1.100.62,
+  Brave Origin 1.100.62 and Firefox 161.0.1; Circle center, Display, PNG
+  export and sections passed with no console errors;
 - reproducible build verified with
   `SOURCE_DATE_EPOCH=2026-12-09T00:00:00Z`;
-- Firefox 161.0.1 manual re-check is pending for V0.9.0;
 - Safari was not tested; no macOS compatibility claim is made.
 
 ## Artifact

@@ -41,14 +41,14 @@ Brave, or Firefox. The HTML is self-contained and offline.
 
 ## Browser support
 
-Automated V0.9.0 matrix:
+Verified on V0.9.0:
 
-- Chrome 158 (Windows)
-- Edge 158 (Windows)
-- Brave 1.100.62 / Chromium 158.0.8127.108 (Windows)
-
-Linux Mint manual checks were performed on V0.8.1 with Brave, Brave Origin
-and Firefox 161.0.1; the V0.9.0 re-check is pending.
+- Chrome 158 (Windows, automated matrix)
+- Edge 158 (Windows, automated matrix)
+- Brave 1.100.62 / Chromium 158.0.8127.108 (Windows automated matrix;
+  Linux Mint manual check)
+- Brave Origin 1.100.62 / Chromium 158.0.8127.108 (Linux Mint, manual check)
+- Firefox 161.0.1 (Linux Mint, manual check; no console errors)
 
 Safari was not tested; no macOS compatibility claim is made.
 
