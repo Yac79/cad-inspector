@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 /**
  * Production-build angle snap smoke test: no test hooks.
  * Checks the Snap Angle panel and cone-axis/plane tree selection.
@@ -9,7 +9,7 @@ import { chromium } from "playwright-core";
 const root = path.resolve(import.meta.dirname, "..");
 const htmlPath = path.resolve(
   root,
-  process.argv[2] || "dist/CAD_Inspector_V0.8.1.html",
+  process.argv[2] || "dist/CAD_Inspector_V0.9.0.html",
 );
 const chromePath =
   process.env.BROWSER_PATH ||

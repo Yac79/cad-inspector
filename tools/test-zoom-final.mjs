@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 /**
  * Production-build zoom smoke test: uses the real wheel/Fit controls, no test hooks.
  */
@@ -8,7 +8,7 @@ import { chromium } from "playwright-core";
 const root = path.resolve(import.meta.dirname, "..");
 const htmlPath = path.resolve(
   root,
-  process.argv[2] || "dist/CAD_Inspector_V0.8.1.html",
+  process.argv[2] || "dist/CAD_Inspector_V0.9.0.html",
 );
 const ticks = Number(process.argv[3] || 20);
 const inputFile = process.argv[4] ? path.resolve(root, process.argv[4]) : (process.env.CAD_TEST_MODEL ? path.resolve(process.env.CAD_TEST_MODEL) : null);

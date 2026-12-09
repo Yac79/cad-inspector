@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 /**
  * Zoom regression: load the sample, zoom in strongly, screenshot and report GL errors.
  * Requires a test-hooks build.
@@ -9,7 +9,7 @@ import { chromium } from "playwright-core";
 const root = path.resolve(import.meta.dirname, "..");
 const htmlPath = path.resolve(
   root,
-  process.argv[2] || "build/archive/CAD_Inspector_V0.8.1_BUILD1_TEST.html",
+  process.argv[2] || "build/archive/CAD_Inspector_V0.9.0_BUILD1_TEST.html",
 );
 const factor = Number(process.argv[3] || 20);
 const panX = Number(process.argv[4] || 0);

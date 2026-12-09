@@ -3,8 +3,8 @@
  * Local browser matrix: Chrome, Edge and Brave, headed by default.
  *
  * Usage:
- *   node tools/test-browser-matrix.mjs dist/CAD_Inspector_V0.8.1.html
- *   node tools/test-browser-matrix.mjs dist/CAD_Inspector_V0.8.1.html "806....stp"
+ *   node tools/test-browser-matrix.mjs dist/CAD_Inspector_V0.9.0.html
+ *   node tools/test-browser-matrix.mjs dist/CAD_Inspector_V0.9.0.html "test-data/large-test-model.stp"
  *
  * Environment:
  *   BROWSER_MATRIX=chrome,edge,brave   subset to run
@@ -19,7 +19,7 @@ import { chromium } from "playwright-core";
 import { imageDiff, imageStats } from "./png-stats.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
-const htmlPath = path.resolve(root, process.argv[2] || "dist/CAD_Inspector_V0.8.1.html");
+const htmlPath = path.resolve(root, process.argv[2] || "dist/CAD_Inspector_V0.9.0.html");
 const stepPath = process.argv[3] ? path.resolve(root, process.argv[3]) : (process.env.CAD_TEST_MODEL ? path.resolve(process.env.CAD_TEST_MODEL) : null);
 const headless = process.env.HEADLESS === "1";
 const only = (process.env.BROWSER_MATRIX || "chrome,edge,brave").split(",").map((s) => s.trim()).filter(Boolean);

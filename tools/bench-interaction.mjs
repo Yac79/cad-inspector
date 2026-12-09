@@ -10,7 +10,7 @@ import { chromium } from "playwright-core";
 const root = path.resolve(import.meta.dirname, "..");
 const htmlPath = path.resolve(
   root,
-  process.argv[2] || "build/archive/CAD_Inspector_V0.8.1_BUILD1_TEST.html",
+  process.argv[2] || "build/archive/CAD_Inspector_V0.9.0_BUILD1_TEST.html",
 );
 const stepPath = path.resolve(
   root,

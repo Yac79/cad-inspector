@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 /**
  * Production edge-selection smoke test: no test hooks.
  * Clicks a solid edge exactly in Distance, then in Angle, then a non-planar
@@ -11,7 +11,7 @@ import { chromium } from "playwright-core";
 const root = path.resolve(import.meta.dirname, "..");
 const htmlPath = path.resolve(
   root,
-  process.argv[2] || "dist/CAD_Inspector_V0.8.1.html",
+  process.argv[2] || "dist/CAD_Inspector_V0.9.0.html",
 );
 const chromePath =
   process.env.BROWSER_PATH ||

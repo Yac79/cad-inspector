@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 /**
  * Verify the inline Licenses panel and offline behavior.
  */
@@ -6,7 +6,7 @@ import path from "node:path";
 import { chromium } from "playwright-core";
 
 const root = path.resolve(import.meta.dirname, "..");
-const htmlPath = path.resolve(root, process.argv[2] || "dist/CAD_Inspector_V0.8.1.html");
+const htmlPath = path.resolve(root, process.argv[2] || "dist/CAD_Inspector_V0.9.0.html");
 const chromePath =
   process.env.BROWSER_PATH ||
   "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe";
@@ -63,7 +63,7 @@ const credits = await page.evaluate(() => {
   const text = section?.textContent || "";
   return {
     visible: !!section && !section.hidden,
-    hasVersion: text.includes("CAD Inspector 0.8.1"),
+    hasVersion: text.includes("CAD Inspector 0.9.0"),
     hasSupport: text.includes("bc1qpzcl5hgvzmetvhm63ztmdhrc2z840qcwj08q5p") &&
       text.includes("Optional support"),
   };
