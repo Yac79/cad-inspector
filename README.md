@@ -3,7 +3,7 @@
 **CAD Inspector V0.9.1** — portable, offline STEP/STL inspection and
 measurement in a single HTML file.
 
-![CAD Inspector with dynamic sections and filled caps](docs/cad-inspector-sections.png)
+![CAD Inspector V0.9.1 with dynamic sections, cap cut and Display/Pivot controls](docs/cad-inspector-v0.9.1.png)
 
 CAD Inspector is a local-first engineering viewer for STEP B-Rep models and STL
 meshes. It runs entirely in a WebGL2-capable browser and does not require an
