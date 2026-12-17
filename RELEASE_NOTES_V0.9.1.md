@@ -81,7 +81,7 @@ Safari was not tested; no macOS compatibility claim is made.
 |---|---:|---|
 | `dist/CAD_Inspector_V0.9.1.html` | 29,244,403 | `f35e9da1762b7b385407285f449cbb7dd6753725242e2b6d4f3916aafc198427` |
 
-V0.9.0 remains available as the previous release.
+V0.9.1 is the current public release.
 
 ## Rebuild
 
