@@ -1,6 +1,6 @@
 # CAD Inspector
 
-**CAD Inspector V0.9.0** — portable, offline STEP/STL inspection and
+**CAD Inspector V0.9.1** — portable, offline STEP/STL inspection and
 measurement in a single HTML file.
 
 ![CAD Inspector with dynamic sections and filled caps](docs/cad-inspector-sections.png)
@@ -15,7 +15,7 @@ The latest release is available from the GitHub Releases page:
 
 **https://github.com/Yac79/cad-inspector/releases/latest**
 
-Download `CAD_Inspector_V0.9.0.html` and open it directly in Chrome, Edge,
+Download `CAD_Inspector_V0.9.1.html` and open it directly in Chrome, Edge,
 Brave, or Firefox. The HTML is self-contained and offline.
 
 ## Features
@@ -31,6 +31,11 @@ Brave, or Firefox. The HTML is self-contained and offline.
 - Dark or **white viewport background**; wireframe edges switch to black on
   white.
 - **Export the current view as PNG**, including measurements and annotations.
+- **Orbit pivot**: choose a notable point (vertex, circle center, midpoint or
+  point on geometry) as the temporary center of view rotation. The picker
+  works from Inspect, Measure Distance, Measure Angle and Local Radius and
+  shows a highlighted preview of the candidate point; Reset returns to the
+  default orbit center.
 - Circle centers of B-Rep edges are selectable in **Measure Distance**.
 - Session-only World Coordinate System (WCS) with depth-tested and always-on-top
   modes.
@@ -41,7 +46,7 @@ Brave, or Firefox. The HTML is self-contained and offline.
 
 ## Browser support
 
-Verified on V0.9.0:
+Verified on V0.9.1:
 
 - Chrome 158 (Windows, automated matrix)
 - Edge 158 (Windows, automated matrix)
@@ -64,7 +69,7 @@ npm run build:final
 The final artifact is written to:
 
 ```text
-dist/CAD_Inspector_V0.9.0.html
+dist/CAD_Inspector_V0.9.1.html
 ```
 
 To build the test-hooks variant:
@@ -86,6 +91,7 @@ npm run test:ui:final
 npm run test:cap:final
 npm run test:distance:center
 npm run test:display
+npm run test:orbit:pivot
 npm run test:sections:final
 npm run test:sections:hooks
 npm run test:wcs:final
@@ -124,6 +130,8 @@ The browser matrix expects locally installed Chrome, Edge and Brave; see
   surrounding UI panels.
 - On a white background, independent STEP curves keep their CAD colors; some
   light colors may have low contrast.
+- Orbit pivot changes only the center of view rotation; geometry and WCS do not
+  move. It is temporary and is cleared by Fit or by importing a new model.
 - Safari was not tested; no macOS compatibility claim is made.
 - CAD Inspector is an inspection viewer, not a replacement for a complete CAD
   authoring system. Verify safety-critical or tolerance-sensitive dimensions in
@@ -153,7 +161,8 @@ bc1qegh76fj6e7jew4vuvt2ga0ugmu3yzqmtxjuxnk
 ```
 
 Voluntary donations only. Donations do not purchase goods, services, support,
-or a license.
+or a license. In the application, About → Credits includes a copy button for
+the address.
 
 ## Repository
 

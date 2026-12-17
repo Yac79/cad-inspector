@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * V0.9.0 display pipeline: background, global/per-body opacity, PNG export.
+ * V0.9.1 display pipeline: background, global/per-body opacity, PNG export.
  */
 import fs from "node:fs";
 import os from "node:os";
@@ -8,7 +8,7 @@ import path from "node:path";
 import { chromium } from "playwright-core";
 
 const root = path.resolve(import.meta.dirname, "..");
-const htmlPath = path.resolve(root, process.argv[2] || "build/archive/CAD_Inspector_V0.9.0_BUILD1_TEST.html");
+const htmlPath = path.resolve(root, process.argv[2] || "build/archive/CAD_Inspector_V0.9.1_BUILD1_TEST.html");
 const chromePath =
   process.env.BROWSER_PATH ||
   "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe";
@@ -197,6 +197,22 @@ out.steps.persistence = await page.evaluate(() => {
   return { background: v.background, global: v.globalOpacity };
 });
 
+// BTC copy button in About -> Credits.
+await page.click("#about030Btn");
+await page.click('[data-about-tab="credits"]');
+const copyInfo = await page.evaluate(() => {
+  const b = document.querySelector(".btcCopy091");
+  return b ? { copy: b.dataset.copy, hasIcon: !!b.querySelector("svg"), title: b.title } : null;
+});
+await page.click(".btcCopy091");
+await page.waitForTimeout(150);
+const copyFeedback = await page.evaluate(() => {
+  const b = document.querySelector(".btcCopy091");
+  return b ? { text: b.textContent, copied: b.classList.contains("copied"), title: b.title } : null;
+});
+out.steps.btcCopy = { ...copyInfo, ...copyFeedback };
+await page.keyboard.press("Escape");
+
 // Clean state for subsequent runs.
 await page.evaluate(() => {
   const v = window.CADInspectorDisplay090.viewer;
@@ -228,6 +244,11 @@ out.ok =
   out.png.bytes > 20000 &&
   out.steps.persistence.background === "white" &&
   Math.abs(out.steps.persistence.global - 0.6) < 1e-9 &&
+  out.steps.btcCopy &&
+  out.steps.btcCopy.copy === "bc1qegh76fj6e7jew4vuvt2ga0ugmu3yzqmtxjuxnk" &&
+  out.steps.btcCopy.hasIcon === true &&
+  out.steps.btcCopy.copied === true &&
+  out.steps.btcCopy.text === "✓" &&
   errors.length === 0;
 
 console.log(JSON.stringify(out, null, 2));

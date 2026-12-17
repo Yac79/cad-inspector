@@ -1,4 +1,4 @@
-# CAD Inspector - Build V0.9.0
+# CAD Inspector - Build V0.9.1
 
 Single-file, offline HTML build of CAD Inspector, with the OCCT kernel supplied
 by `occt-wasm`.
@@ -11,7 +11,7 @@ used for the current release.
 
 ## Target
 
-- App version: `0.9.0 BUILD1 FINAL`
+- App version: `0.9.1 BUILD1 FINAL`
 - Kernel: OCCT `8.0.2`
 - Wrapper: `occt-wasm` `5.24.1`
 - Renderer: WebGL2
@@ -37,7 +37,7 @@ NOTICE                 attribution and third-party summary
 README.md              project overview, download, build, support
 BUILD.md               this document
 CHANGELOG.md           feature history
-RELEASE_NOTES_V0.9.0.md
+RELEASE_NOTES_V0.9.1.md
 ```
 
 Generated artifacts, dependencies and local model fixtures are intentionally
@@ -61,7 +61,7 @@ npm run build:final
 Output:
 
 ```text
-dist/CAD_Inspector_V0.9.0.html
+dist/CAD_Inspector_V0.9.1.html
 ```
 
 The test-hooks build is produced with:
@@ -73,14 +73,14 @@ npm run build:test
 Output:
 
 ```text
-build/archive/CAD_Inspector_V0.9.0_BUILD1_TEST.html
+build/archive/CAD_Inspector_V0.9.1_BUILD1_TEST.html
 ```
 
 Each generated HTML has a `.sha256` sidecar. Use a fixed build timestamp for
 reproducibility:
 
 ```powershell
-$env:SOURCE_DATE_EPOCH = [DateTimeOffset]::Parse('2026-12-09T00:00:00Z').ToUnixTimeSeconds().ToString()
+$env:SOURCE_DATE_EPOCH = [DateTimeOffset]::Parse('2026-12-17T00:00:00Z').ToUnixTimeSeconds().ToString()
 npm run build:final
 ```
 
@@ -93,6 +93,7 @@ npm run test:ui:final
 npm run test:cap:final
 npm run test:distance:center
 npm run test:display
+npm run test:orbit:pivot
 npm run test:sections:final
 npm run test:sections:hooks
 npm run test:wcs:final
@@ -130,9 +131,10 @@ Verified locally:
 
 - automated headed/headless matrix on Windows with Chrome 158, Edge 158 and
   Brave 1.100.62 (Chromium 158.0.8127.108);
-- manual check on Linux Mint with the V0.9.0 artifact using Brave 1.100.62,
-  Brave Origin 1.100.62 and Firefox 161.0.1; Circle center, Display, PNG
-  export and sections passed with no console errors.
+- manual check on Linux Mint with the V0.9.1 artifact using Brave 1.100.62,
+  Brave Origin 1.100.62 and Firefox 161.0.1; Orbit pivot pick/preview/reset,
+  Display, PNG export, sections and the BTC copy button passed with no console
+  errors.
 
 Safari was not tested; no macOS compatibility claim is made.
 
@@ -140,7 +142,7 @@ Safari was not tested; no macOS compatibility claim is made.
 
 | File | Bytes | SHA256 |
 |---|---:|---|
-| `dist/CAD_Inspector_V0.9.0.html` | 29,227,538 | `30a26cbbdca8dda8cbbd646b22e321a868ae6d48cf8335aa9d1d037cc8c8ebcd` |
+| `dist/CAD_Inspector_V0.9.1.html` | 29,244,403 | `f35e9da1762b7b385407285f449cbb7dd6753725242e2b6d4f3916aafc198427` |
 
 The final artifact is distributed as a GitHub Release asset, not committed to
 the repository.
@@ -162,6 +164,8 @@ The license is source-available, not OSI-approved open source.
   show order-dependent artifacts.
 - The PNG export contains the 3D viewport and its annotations, not the UI
   panels.
+- Orbit pivot changes only the center of view rotation; geometry and WCS do not
+  move. It is temporary and is cleared by Fit or by importing a new model.
 - The section cap assumes closed, consistently wound surfaces; open or
   non-manifold STL meshes can produce incomplete caps.
 - Independent STEP curves and measurement overlays are not clipped by section

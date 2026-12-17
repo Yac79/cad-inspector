@@ -36,4 +36,6 @@ window.CADInspectorTest = {
   pick,
   viewer090,
   drawFrame,
+  orbitPivot090,
+  rotate,
 };
