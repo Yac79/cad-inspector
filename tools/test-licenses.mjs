@@ -6,7 +6,7 @@ import path from "node:path";
 import { chromium } from "playwright-core";
 
 const root = path.resolve(import.meta.dirname, "..");
-const htmlPath = path.resolve(root, process.argv[2] || "dist/CAD_Inspector_V0.9.1.html");
+const htmlPath = path.resolve(root, process.argv[2] || "dist/CAD_Inspector_V0.9.2.html");
 const chromePath =
   process.env.BROWSER_PATH ||
   "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe";
@@ -61,15 +61,20 @@ await page.waitForTimeout(200);
 const credits = await page.evaluate(() => {
   const section = document.getElementById("about030-credits");
   const text = section?.textContent || "";
+  const features = document.getElementById("about030-features")?.textContent || "";
   return {
     visible: !!section && !section.hidden,
-    hasVersion: text.includes("CAD Inspector 0.9.1"),
+    hasVersion: text.includes("CAD Inspector 0.9.2"),
     hasSupport: text.includes("bc1qegh76fj6e7jew4vuvt2ga0ugmu3yzqmtxjuxnk") &&
       text.includes("Optional support"),
+    hasLightning: text.includes("albatross@cake.cash") && text.includes("Lightning"),
+    hasCopyButtons: section?.querySelectorAll(".supportCopy").length === 2,
+    hasNewFeatures: ["Dynamic sections (X/Y/Z)", "Cap cut", "Body translucency", "Viewport background", "PNG export", "Orbit point"].every((x) => features.includes(x)),
   };
 });
 console.log(JSON.stringify({ html: path.basename(htmlPath), data, credits, linkBefore, linkHover, requests: [...new Set(requests)], errors }, null, 2));
 await page.screenshot({ path: path.join(root, "build", "licenses-panel.png") });
 await browser.close();
 if (!data.visible || data.detailsCount !== 7 || !data.hasRepo || !credits.visible ||
-  !credits.hasVersion || !credits.hasSupport || errors.length) process.exitCode = 1;
+  !credits.hasVersion || !credits.hasSupport || !credits.hasLightning ||
+  !credits.hasCopyButtons || !credits.hasNewFeatures || errors.length) process.exitCode = 1;

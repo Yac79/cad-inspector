@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * V0.9.1 display pipeline: background, global/per-body opacity, PNG export.
+ * V0.9.2 display pipeline: background, global/per-body opacity, PNG export.
  */
 import fs from "node:fs";
 import os from "node:os";
@@ -8,7 +8,7 @@ import path from "node:path";
 import { chromium } from "playwright-core";
 
 const root = path.resolve(import.meta.dirname, "..");
-const htmlPath = path.resolve(root, process.argv[2] || "build/archive/CAD_Inspector_V0.9.1_BUILD1_TEST.html");
+const htmlPath = path.resolve(root, process.argv[2] || "build/archive/CAD_Inspector_V0.9.2_BUILD1_TEST.html");
 const chromePath =
   process.env.BROWSER_PATH ||
   "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe";
@@ -83,8 +83,50 @@ await page.evaluate(() => {
 await page.waitForTimeout(250);
 out.steps.opaque = await stats();
 
-// Global opacity through the Display popover.
+// Global opacity through the Display panel.
+out.steps.canvasWidthBefore = await page.evaluate(() => document.getElementById("viewport").clientWidth);
 await page.click("#display090Btn");
+out.steps.displayLayout = await page.evaluate(() => {
+  const pop = document.getElementById("display090Pop");
+  const note = pop?.querySelector(".display090Note");
+  if (!pop || !note) return null;
+  const pr = pop.getBoundingClientRect(), nr = note.getBoundingClientRect();
+  return {
+    whiteSpace: getComputedStyle(note).whiteSpace,
+    noteScrollWidth: note.scrollWidth,
+    noteClientWidth: note.clientWidth,
+    noteRight: nr.right,
+    popRight: pr.right,
+    popOverflowX: pop.scrollWidth - pop.clientWidth,
+    inViewerPanels: pop.parentElement?.id === "viewerPanels",
+    inRightSidebar: !!pop.closest("aside.side.right"),
+    canvasWidth: document.getElementById("viewport").clientWidth,
+    panelBottom: pr.bottom,
+    inspectorTop: document.getElementById("measurePanel5").getBoundingClientRect().top,
+  };
+});
+await page.click("#pivot091Btn");
+out.steps.pivotLayout = await page.evaluate(() => {
+  const pop = document.getElementById("pivot091Pop");
+  const note = pop?.querySelector(".pivot091Note");
+  if (!pop || !note) return null;
+  const pr = pop.getBoundingClientRect(), nr = note.getBoundingClientRect();
+  return {
+    whiteSpace: getComputedStyle(note).whiteSpace,
+    noteScrollWidth: note.scrollWidth,
+    noteClientWidth: note.clientWidth,
+    noteRight: nr.right,
+    popRight: pr.right,
+    popOverflowX: pop.scrollWidth - pop.clientWidth,
+    displayHidden: document.getElementById("display090Pop").hidden,
+    inViewerPanels: pop.parentElement?.id === "viewerPanels",
+    inRightSidebar: !!pop.closest("aside.side.right"),
+    canvasWidth: document.getElementById("viewport").clientWidth,
+    panelBottom: pr.bottom,
+    inspectorTop: document.getElementById("measurePanel5").getBoundingClientRect().top,
+  };
+});
+await page.keyboard.press("Escape");
 await page.evaluate(() => {
   const el = document.querySelector("#display090Global");
   el.value = "50";
@@ -197,20 +239,28 @@ out.steps.persistence = await page.evaluate(() => {
   return { background: v.background, global: v.globalOpacity };
 });
 
-// BTC copy button in About -> Credits.
+// Support copy buttons (BTC and Lightning) in About -> Credits.
 await page.click("#about030Btn");
 await page.click('[data-about-tab="credits"]');
-const copyInfo = await page.evaluate(() => {
-  const b = document.querySelector(".btcCopy091");
-  return b ? { copy: b.dataset.copy, hasIcon: !!b.querySelector("svg"), title: b.title } : null;
-});
-await page.click(".btcCopy091");
-await page.waitForTimeout(150);
-const copyFeedback = await page.evaluate(() => {
-  const b = document.querySelector(".btcCopy091");
-  return b ? { text: b.textContent, copied: b.classList.contains("copied"), title: b.title } : null;
-});
-out.steps.btcCopy = { ...copyInfo, ...copyFeedback };
+const copyInfo = await page.evaluate(() =>
+  [...document.querySelectorAll(".supportCopy")].map((b) => ({
+    copy: b.dataset.copy,
+    label: b.dataset.label,
+    hasIcon: !!b.querySelector("svg"),
+    title: b.title,
+  })),
+);
+const copyResults = [];
+for (const address of ["bc1qegh76fj6e7jew4vuvt2ga0ugmu3yzqmtxjuxnk", "albatross@cake.cash"]) {
+  const sel = `.supportCopy[data-copy="${address}"]`;
+  await page.click(sel);
+  await page.waitForTimeout(150);
+  copyResults.push(await page.evaluate((selector) => {
+    const b = document.querySelector(selector);
+    return b ? { text: b.textContent, copied: b.classList.contains("copied"), title: b.title } : null;
+  }, sel));
+}
+out.steps.copy = { buttons: copyInfo, results: copyResults };
 await page.keyboard.press("Escape");
 
 // Clean state for subsequent runs.
@@ -223,6 +273,25 @@ await page.evaluate(() => {
 });
 
 out.ok =
+  out.steps.displayLayout &&
+  out.steps.displayLayout.whiteSpace === "normal" &&
+  out.steps.displayLayout.noteScrollWidth <= out.steps.displayLayout.noteClientWidth + 1 &&
+  out.steps.displayLayout.noteRight <= out.steps.displayLayout.popRight + 1 &&
+  out.steps.displayLayout.popOverflowX <= 1 &&
+  out.steps.displayLayout.inViewerPanels === true &&
+  out.steps.displayLayout.inRightSidebar === true &&
+  out.steps.displayLayout.canvasWidth === out.steps.canvasWidthBefore &&
+  out.steps.displayLayout.inspectorTop >= out.steps.displayLayout.panelBottom - 1 &&
+  out.steps.pivotLayout &&
+  out.steps.pivotLayout.whiteSpace === "normal" &&
+  out.steps.pivotLayout.noteScrollWidth <= out.steps.pivotLayout.noteClientWidth + 1 &&
+  out.steps.pivotLayout.noteRight <= out.steps.pivotLayout.popRight + 1 &&
+  out.steps.pivotLayout.popOverflowX <= 1 &&
+  out.steps.pivotLayout.displayHidden === true &&
+  out.steps.pivotLayout.inViewerPanels === true &&
+  out.steps.pivotLayout.inRightSidebar === true &&
+  out.steps.pivotLayout.canvasWidth === out.steps.canvasWidthBefore &&
+  out.steps.pivotLayout.inspectorTop >= out.steps.pivotLayout.panelBottom - 1 &&
   out.steps.opaque.useAlpha === false &&
   out.steps.half.useAlpha === true &&
   out.steps.half.hash !== out.steps.opaque.hash &&
@@ -244,11 +313,17 @@ out.ok =
   out.png.bytes > 20000 &&
   out.steps.persistence.background === "white" &&
   Math.abs(out.steps.persistence.global - 0.6) < 1e-9 &&
-  out.steps.btcCopy &&
-  out.steps.btcCopy.copy === "bc1qegh76fj6e7jew4vuvt2ga0ugmu3yzqmtxjuxnk" &&
-  out.steps.btcCopy.hasIcon === true &&
-  out.steps.btcCopy.copied === true &&
-  out.steps.btcCopy.text === "✓" &&
+  out.steps.copy &&
+  out.steps.copy.buttons.length === 2 &&
+  out.steps.copy.buttons.every((b) => b.hasIcon === true) &&
+  out.steps.copy.buttons.some((b) => b.copy === "bc1qegh76fj6e7jew4vuvt2ga0ugmu3yzqmtxjuxnk" && b.label === "BTC address") &&
+  out.steps.copy.buttons.some((b) => b.copy === "albatross@cake.cash" && b.label === "Lightning address") &&
+  out.steps.copy.results[0]?.copied === true &&
+  out.steps.copy.results[0]?.text === "✓" &&
+  out.steps.copy.results[0]?.title === "BTC address copied" &&
+  out.steps.copy.results[1]?.copied === true &&
+  out.steps.copy.results[1]?.text === "✓" &&
+  out.steps.copy.results[1]?.title === "Lightning address copied" &&
   errors.length === 0;
 
 console.log(JSON.stringify(out, null, 2));

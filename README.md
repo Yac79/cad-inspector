@@ -1,9 +1,9 @@
 # CAD Inspector
 
-**CAD Inspector V0.9.1** — portable, offline STEP/STL inspection and
+**CAD Inspector V0.9.2** — portable, offline STEP/STL inspection and
 measurement in a single HTML file.
 
-![CAD Inspector V0.9.1 with dynamic sections, cap cut and Display/Pivot controls](docs/cad-inspector-v0.9.1.png)
+![CAD Inspector V0.9.2 with compact icon toolbar, dynamic sections, right-sidebar panels and Display/Orbit point controls](docs/cad-inspector-v0.9.2.png)
 
 CAD Inspector is a local-first engineering viewer for STEP B-Rep models and STL
 meshes. It runs entirely in a WebGL2-capable browser and does not require an
@@ -15,7 +15,7 @@ The latest release is available from the GitHub Releases page:
 
 **https://github.com/Yac79/cad-inspector/releases/latest**
 
-Download `CAD_Inspector_V0.9.1.html` and open it directly in Chrome, Edge,
+Download `CAD_Inspector_V0.9.2.html` and open it directly in Chrome, Edge,
 Brave, or Firefox. The HTML is self-contained and offline.
 
 ## Features
@@ -31,7 +31,7 @@ Brave, or Firefox. The HTML is self-contained and offline.
 - Dark or **white viewport background**; wireframe edges switch to black on
   white.
 - **Export the current view as PNG**, including measurements and annotations.
-- **Orbit pivot**: choose a notable point (vertex, circle center, midpoint or
+- **Orbit point**: choose a notable point (vertex, circle center, midpoint or
   point on geometry) as the temporary center of view rotation. The picker
   works from Inspect, Measure Distance, Measure Angle and Local Radius and
   shows a highlighted preview of the candidate point; Reset returns to the
@@ -40,22 +40,32 @@ Brave, or Firefox. The HTML is self-contained and offline.
 - Session-only World Coordinate System (WCS) with depth-tested and always-on-top
   modes.
 - Part Navigator, independent STEP curves, Fit, pan, rotate and zoom.
+- Compact icon toolbar with hover tooltips, native dropdowns for measurement
+  mode, colors and display mode, a cube-icon Views menu with a trigger synced
+  to the active view, and the filename beside Open File.
+- Display, Orbit point, Sections and Lighting panels open in the right sidebar
+  above Geometry Inspector, without covering the canvas.
 - Clip-aware picking: geometry removed by a section cannot be selected by
   clicking the viewport.
 - Single-file offline distribution; no external runtime dependencies.
 
 ## Browser support
 
-Verified on V0.9.1:
+Verified locally:
 
-- Chrome 158 (Windows, automated matrix)
-- Edge 158 (Windows, automated matrix)
-- Brave 1.100.62 / Chromium 158.0.8127.108 (Windows automated matrix;
-  Linux Mint manual check)
-- Brave Origin 1.100.62 / Chromium 158.0.8127.108 (Linux Mint, manual check)
-- Firefox 161.0.1 (Linux Mint, manual check; no console errors)
+- Chrome 159.0.8154.108 (Windows, automated headed/headless matrix, V0.9.2)
+- Edge 159.0.4402.72 (Windows, automated headed/headless matrix, V0.9.2)
+- Brave 159.1.101.67 / Chromium 159.0.8154.113 (Windows, automated
+  headed/headless matrix, V0.9.2)
+- Brave 1.100.62 / Chromium 158.0.8127.108 (Linux Mint, manual check, V0.9.1)
+- Brave Origin 1.100.62 / Chromium 158.0.8127.108 (Linux Mint, manual check,
+  V0.9.1)
+- Firefox 161.0.1 (Linux Mint, manual check, V0.9.1; no console errors)
 
-Safari was not tested; no macOS compatibility claim is made.
+V0.9.2 was validated by the automated Windows matrix and the local test suite;
+the manual Linux Mint checks above were performed on V0.9.1 and were not
+repeated for V0.9.2. Safari was not tested; no macOS compatibility claim is
+made.
 
 ## Build
 
@@ -69,7 +79,7 @@ npm run build:final
 The final artifact is written to:
 
 ```text
-dist/CAD_Inspector_V0.9.1.html
+dist/CAD_Inspector_V0.9.2.html
 ```
 
 To build the test-hooks variant:
@@ -80,9 +90,14 @@ npm run build:test
 
 ## Tests
 
-The project includes production UI and rendering tests for WCS, sections, cap
-cut, Inspect, radius, angles, edges, STL, zoom, import quality and licenses,
-plus a Chrome/Edge/Brave browser matrix and a manual Firefox check.
+The project includes production UI and rendering tests for the compact icon
+toolbar (layout, tooltips, native select overlays, keyboard focus, dynamic
+icons, Views cube menu with cyan faces, badges and STL mode), the docked
+Lighting panel (sidebar layout, mutual exclusion, focus and lighting controls),
+UI icon/button geometry (symmetric gear, centered close buttons and panel
+controls), WCS, sections, cap cut, Inspect, radius, angles, edges, STL, zoom,
+import quality and licenses, plus a Chrome/Edge/Brave browser matrix and a
+manual Firefox check.
 
 Standard sample/STL validation:
 
@@ -92,6 +107,9 @@ npm run test:cap:final
 npm run test:distance:center
 npm run test:display
 npm run test:orbit:pivot
+npm run test:toolbar
+npm run test:lighting
+npm run test:polish
 npm run test:sections:final
 npm run test:sections:hooks
 npm run test:wcs:final
@@ -130,7 +148,7 @@ The browser matrix expects locally installed Chrome, Edge and Brave; see
   surrounding UI panels.
 - On a white background, independent STEP curves keep their CAD colors; some
   light colors may have low contrast.
-- Orbit pivot changes only the center of view rotation; geometry and WCS do not
+- Orbit point changes only the center of view rotation; geometry and WCS do not
   move. It is temporary and is cleared by Fit or by importing a new model.
 - Safari was not tested; no macOS compatibility claim is made.
 - CAD Inspector is an inspection viewer, not a replacement for a complete CAD
@@ -160,9 +178,13 @@ Optional BTC support:
 bc1qegh76fj6e7jew4vuvt2ga0ugmu3yzqmtxjuxnk
 ```
 
+Optional Lightning support (Lightning address):
+
+⚡ `albatross@cake.cash`
+
 Voluntary donations only. Donations do not purchase goods, services, support,
-or a license. In the application, About → Credits includes a copy button for
-the address.
+or a license. In the application, About → Credits includes copy buttons for
+both addresses.
 
 ## Repository
 

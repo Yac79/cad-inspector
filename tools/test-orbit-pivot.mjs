@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * V0.9.1: temporary orbit pivot for the view (camera rotation center).
+ * V0.9.2: temporary orbit pivot for the view (camera rotation center).
  */
 import path from "node:path";
 import { chromium } from "playwright-core";
 
 const root = path.resolve(import.meta.dirname, "..");
-const htmlPath = path.resolve(root, process.argv[2] || "build/archive/CAD_Inspector_V0.9.1_BUILD1_TEST.html");
+const htmlPath = path.resolve(root, process.argv[2] || "build/archive/CAD_Inspector_V0.9.2_BUILD1_TEST.html");
 const stlPath = path.resolve(process.argv[3] || path.join(root, "..", "cad-portable", "samples", "cubo.stl"));
 const chromePath =
   process.env.BROWSER_PATH ||
@@ -40,7 +40,38 @@ await page.waitForFunction(
 await page.waitForFunction(() => document.querySelector("#progress5")?.hidden, null, { timeout: 15000 }).catch(() => undefined);
 await page.waitForTimeout(800);
 
-const out = { html: path.basename(htmlPath), camera: null, picker: null, preview: null, modes: {}, errors, consoleErrors };
+const out = { html: path.basename(htmlPath), layout: null, camera: null, picker: null, preview: null, modes: {}, errors, consoleErrors };
+
+out.layout = await page.evaluate(() => {
+  const q = (id) => document.getElementById(id);
+  const box = (el) => { const b = el.getBoundingClientRect(); return { x: b.x, y: b.y, width: b.width, height: b.height, right: b.right, bottom: b.bottom }; };
+  const vp = box(q("viewport")), d = box(q("display090Btn")), p = box(q("pivot091Btn")), s = box(q("restore023"));
+  return {
+    viewport: vp,
+    display: d,
+    pivot: p,
+    restore: s,
+    gap: p.x - d.right,
+    displayText: q("display090Btn").textContent.trim(),
+    pivotText: q("pivot091Btn").textContent.trim(),
+    displayTitle: q("display090Btn").title,
+    displayAria: q("display090Btn").getAttribute("aria-label"),
+    pivotTitle: q("pivot091Btn").title,
+    pivotAria: q("pivot091Btn").getAttribute("aria-label"),
+    restoreText: q("restore023").textContent.trim(),
+    restoreTitle: q("restore023").title,
+    restoreAria: q("restore023").getAttribute("aria-label"),
+  };
+});
+await page.selectOption("#views022", "top");
+await page.waitForTimeout(150);
+out.layout.dynamicTop = await page.evaluate(() => ({
+  text: document.getElementById("restore023").textContent.trim(),
+  title: document.getElementById("restore023").title,
+  aria: document.getElementById("restore023").getAttribute("aria-label"),
+}));
+await page.selectOption("#views022", "iso");
+await page.waitForTimeout(150);
 
 // --- Camera math and reset -------------------------------------------------
 out.camera = await page.evaluate(() => {
@@ -128,6 +159,8 @@ await page.evaluate(() => {
 });
 await page.waitForTimeout(200);
 
+const ensurePivotPanel = async () => { if (await page.locator('#pivot091Pop').isHidden()) await page.click('#pivot091Btn'); };
+
 // --- Picker: vertex via real click ----------------------------------------
 const vertexPoint = await page.evaluate(() => {
   const t = window.CADInspectorTest;
@@ -141,7 +174,7 @@ const vertexPoint = await page.evaluate(() => {
   return null;
 });
 
-await page.click("#pivot091Btn");
+await ensurePivotPanel();
 await page.click("#pivot091Pick");
 const pickingUi = await page.evaluate(() => ({
   picking: window.CADInspectorTest.orbitPivot090.picking,
@@ -154,11 +187,11 @@ await page.waitForTimeout(1000);
 out.picker = await page.evaluate((vp) => {
   const o = window.CADInspectorTest.orbitPivot090;
   const d = o.point && vp ? Math.hypot(o.point[0] - vp.point[0], o.point[1] - vp.point[1], o.point[2] - vp.point[2]) : null;
-  return { active: o.active, label: o.label, picking: o.picking, point: o.point, distanceToVertex: d, markerVisible: document.getElementById("orbitPivot090")?.getAttribute("visibility") };
+  return { active: o.active, label: o.label, picking: o.picking, point: o.point, distanceToVertex: d, markerVisible: document.getElementById("orbitPivot090")?.getAttribute("visibility"), popoverHeader: document.querySelector("#pivot091Pop strong")?.textContent || "", resetLabel: document.getElementById("pivot091Reset")?.textContent || "", panelHidden: document.getElementById("pivot091Pop").hidden };
 }, vertexPoint);
 
 // Reset through the popover.
-await page.click("#pivot091Btn");
+await ensurePivotPanel();
 await page.click("#pivot091Reset");
 await page.waitForTimeout(250);
 out.picker.afterReset = await page.evaluate(() => {
@@ -187,7 +220,7 @@ const circlePoint = await page.evaluate(async () => {
   return null;
 });
 
-await page.click("#pivot091Btn");
+await ensurePivotPanel();
 await page.click("#pivot091Pick");
 if (circlePoint) await page.mouse.click(circlePoint.clientX, circlePoint.clientY);
 await page.waitForTimeout(1000);
@@ -195,12 +228,12 @@ out.picker.circle = await page.evaluate(() => {
   const o = window.CADInspectorTest.orbitPivot090;
   return { active: o.active, label: o.label, point: o.point };
 });
-await page.click("#pivot091Btn");
+await ensurePivotPanel();
 await page.click("#pivot091Reset");
 await page.keyboard.press("Escape");
 
 // --- Picker: Esc cancels and does not change measure mode ------------------
-await page.click("#pivot091Btn");
+await ensurePivotPanel();
 await page.click("#pivot091Pick");
 await page.keyboard.press("Escape");
 out.picker.esc = await page.evaluate(() => {
@@ -209,7 +242,7 @@ out.picker.esc = await page.evaluate(() => {
 });
 
 // --- Preview marker during pick -------------------------------------------
-await page.click("#pivot091Btn");
+await ensurePivotPanel();
 await page.click("#pivot091Pick");
 await page.mouse.move(vertexPoint.clientX, vertexPoint.clientY);
 await page.waitForTimeout(600);
@@ -243,7 +276,7 @@ out.preview.afterEsc = await page.evaluate(() => ({
 for (const modeName of ["inspect", "measure", "angle", "radius"]) {
   await page.selectOption("#measureMode5", modeName);
   await page.waitForTimeout(150);
-  await page.click("#pivot091Btn");
+  await ensurePivotPanel();
   await page.click("#pivot091Pick");
   await page.mouse.click(vertexPoint.clientX, vertexPoint.clientY);
   await page.waitForTimeout(800);
@@ -258,7 +291,7 @@ for (const modeName of ["inspect", "measure", "angle", "radius"]) {
       B: t.measurement6.B ? t.measurement6.B.kind : null,
     };
   });
-  await page.click("#pivot091Btn");
+  await ensurePivotPanel();
   await page.click("#pivot091Reset");
   await page.keyboard.press("Escape");
   await page.waitForTimeout(150);
@@ -278,7 +311,7 @@ const stlPoint = await page.evaluate(() => {
   }
   return null;
 });
-await page.click("#pivot091Btn");
+await ensurePivotPanel();
 await page.click("#pivot091Pick");
 if (stlPoint) await page.mouse.click(stlPoint.clientX, stlPoint.clientY);
 await page.waitForTimeout(900);
@@ -303,6 +336,32 @@ out.stl = await page.evaluate(() => {
 await page.keyboard.press("Escape");
 
 out.ok =
+  out.layout &&
+  Math.abs(out.layout.display.width - 38) < 1 &&
+  Math.abs(out.layout.display.height - 38) < 1 &&
+  Math.abs(out.layout.pivot.width - 38) < 1 &&
+  Math.abs(out.layout.pivot.height - 38) < 1 &&
+  Math.abs(out.layout.display.y - out.layout.pivot.y) < 1 &&
+  Math.abs(out.layout.pivot.right - (out.layout.viewport.right - 14)) < 2 &&
+  out.layout.gap > 4 && out.layout.gap < 8 &&
+  Math.abs(out.layout.restore.width - (out.layout.display.width + out.layout.gap + out.layout.pivot.width)) < 2 &&
+  Math.abs(out.layout.restore.right - out.layout.pivot.right) < 2 &&
+  out.layout.restore.y > out.layout.pivot.bottom &&
+  out.layout.displayText === "" &&
+  out.layout.pivotText === "" &&
+  out.layout.displayTitle === "Display and export" &&
+  out.layout.displayAria === "Display and export" &&
+  out.layout.pivotTitle === "Orbit point" &&
+  out.layout.pivotAria === "Orbit point" &&
+  out.layout.restoreText === "↩ ISO" &&
+  out.layout.restoreTitle === "Restore view: ISO" &&
+  out.layout.restoreAria === "Restore view: ISO" &&
+  out.layout.dynamicTop.text === "↩ Top" &&
+  out.layout.dynamicTop.title === "Restore view: Top" &&
+  out.layout.dynamicTop.aria === "Restore view: Top" &&
+  out.picker.popoverHeader === "Orbit point" &&
+  out.picker.resetLabel === "Reset orbit point" &&
+  out.picker.panelHidden === false &&
   out.camera.ok &&
   out.camera.setDiff.changed < 2000 &&
   out.camera.resetDiff.changed < 2000 &&

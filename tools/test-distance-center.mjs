@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * V0.9.1: Measure Distance must accept the circle center of a B-Rep edge.
+ * V0.9.2: Measure Distance must accept the circle center of a B-Rep edge.
  */
 import path from "node:path";
 import { chromium } from "playwright-core";
 
 const root = path.resolve(import.meta.dirname, "..");
-const htmlPath = path.resolve(root, process.argv[2] || "build/archive/CAD_Inspector_V0.9.1_BUILD1_TEST.html");
+const htmlPath = path.resolve(root, process.argv[2] || "build/archive/CAD_Inspector_V0.9.2_BUILD1_TEST.html");
 const chromePath =
   process.env.BROWSER_PATH ||
   "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe";

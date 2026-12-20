@@ -3,6 +3,45 @@
 Feature-level history. Detailed internal test reports and model-specific
 benchmarks are kept private and are not part of the public repository.
 
+## V0.9.2
+
+- Added Lightning Network donation support with the address
+  `albatross@cake.cash`, a lightning bolt icon and a copy button in
+  About → Credits.
+- Generalized the copy button behavior for BTC and Lightning addresses.
+- Updated About → Features and Overview with sections, cap cut, body
+  translucency, viewport background, PNG export, Orbit point and WCS.
+- Moved Restore view, Display and Orbit point into a compact top-right viewport
+  control group; Display and Orbit point are icon-only with hover tooltips.
+- Redesigned the top toolbar as compact 38x38 icon buttons with hover
+  tooltips: Open File, Sample Model, Fit, Clear, WCS, Sections, Lighting,
+  Settings and About. Mode, Colors and Display mode keep native dropdowns
+  behind icons with dynamic labels and tooltips.
+- Replaced the Views dropdown with an accessible cube-icon menu (ISO, Front,
+  Rear, Right, Left, Top, Bottom) with cyan highlighted faces; the toolbar cube
+  icon, tooltip and Restore view stay synced with the active view, including
+  menu selection, Restore view, the public API and the hidden native select
+  compatibility path.
+- Preserved the filename beside Open File, overlaid WCS/Sections badges on
+  their icons, exposed Lighting `aria-expanded`, and kept the native STL mesh
+  controls in STL mode.
+- Renamed Orbit pivot to Orbit point in the UI and documentation.
+- Fixed text overflow in the Display popover and normalized wrapping in
+  viewport popovers.
+- Moved Display, Orbit point and Sections panels into the right sidebar above
+  Geometry Inspector; the canvas is never covered and only one panel is open
+  at a time.
+- Moved Lighting into the same right-sidebar panel host with a compact header,
+  close button, full-width exposure slider and focus/ARIA handling. Display,
+  Orbit point, Sections, Lighting and Views remain mutually exclusive; STL mode
+  hides and closes Lighting.
+- Polished UI icons and controls: replaced the malformed tessellation gear with
+  a symmetric gear (toolbar and Settings title), recentered Views cube icons,
+  and standardized centered SVG close buttons for Display, Orbit point,
+  Lighting, Settings and About. Reset legacy sidebar button alignment/margins
+  inside viewer panels so Display, Orbit point and Sections controls are
+  centered with consistent widths and gaps.
+
 ## V0.9.1
 
 - Added temporary **Orbit pivot** for view rotation around a notable point.

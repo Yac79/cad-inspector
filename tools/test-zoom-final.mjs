@@ -8,7 +8,7 @@ import { chromium } from "playwright-core";
 const root = path.resolve(import.meta.dirname, "..");
 const htmlPath = path.resolve(
   root,
-  process.argv[2] || "dist/CAD_Inspector_V0.9.1.html",
+  process.argv[2] || "dist/CAD_Inspector_V0.9.2.html",
 );
 const ticks = Number(process.argv[3] || 20);
 const inputFile = process.argv[4] ? path.resolve(root, process.argv[4]) : (process.env.CAD_TEST_MODEL ? path.resolve(process.env.CAD_TEST_MODEL) : null);
@@ -50,7 +50,7 @@ const zoomed = path.join(root, "build", `zoom-final-${path.basename(htmlPath, ".
 await page.screenshot({ path: zoomed });
 const zoomStatus = await page.locator("#status").textContent();
 
-await page.click("text=Fit");
+await page.click("#fit");
 await page.waitForTimeout(600);
 const fitted = path.join(root, "build", `zoom-final-${path.basename(htmlPath, ".html")}-fit${tag}.png`);
 await page.screenshot({ path: fitted });
