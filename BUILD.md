@@ -155,14 +155,12 @@ Verified locally:
 - automated headed/headless matrix on Windows for V0.9.2 with Chrome
   159.0.8154.108, Edge 159.0.4402.72 and Brave 159.1.101.67 (Chromium
   159.0.8154.113);
-- manual check on Linux Mint with the V0.9.1 artifact using Brave 1.100.62,
-  Brave Origin 1.100.62 and Firefox 161.0.1; Orbit point pick/preview/reset,
-  Display, PNG export, sections and the BTC copy button passed with no console
-  errors.
+- manual checks on Linux Mint for V0.9.2 using Brave 1.100.62, Brave Origin
+  1.100.62 and Firefox 161.0.1; all passed.
 
-V0.9.2 was validated by the automated Windows matrix and the local test suite;
-the manual Linux Mint checks were performed on V0.9.1 and were not repeated for
-V0.9.2. Safari was not tested; no macOS compatibility claim is made.
+V0.9.2 was validated by the automated Windows matrix, the local test suite and
+manual checks on Linux Mint with Firefox, Brave and Brave Origin. Safari was not
+tested; no macOS compatibility claim is made.
 
 ## Artifact
 

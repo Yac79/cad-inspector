@@ -57,15 +57,14 @@ Verified locally:
 - Edge 159.0.4402.72 (Windows, automated headed/headless matrix, V0.9.2)
 - Brave 159.1.101.67 / Chromium 159.0.8154.113 (Windows, automated
   headed/headless matrix, V0.9.2)
-- Brave 1.100.62 / Chromium 158.0.8127.108 (Linux Mint, manual check, V0.9.1)
+- Brave 1.100.62 / Chromium 158.0.8127.108 (Linux Mint, manual check, V0.9.2)
 - Brave Origin 1.100.62 / Chromium 158.0.8127.108 (Linux Mint, manual check,
-  V0.9.1)
-- Firefox 161.0.1 (Linux Mint, manual check, V0.9.1; no console errors)
+  V0.9.2)
+- Firefox 161.0.1 (Linux Mint, manual check, V0.9.2)
 
-V0.9.2 was validated by the automated Windows matrix and the local test suite;
-the manual Linux Mint checks above were performed on V0.9.1 and were not
-repeated for V0.9.2. Safari was not tested; no macOS compatibility claim is
-made.
+V0.9.2 was validated by the automated Windows matrix, the local test suite and
+manual checks on Linux Mint with Firefox, Brave and Brave Origin. Safari was not
+tested; no macOS compatibility claim is made.
 
 ## Build
 
