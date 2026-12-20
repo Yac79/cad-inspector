@@ -178,9 +178,11 @@ Optional BTC support:
 bc1qegh76fj6e7jew4vuvt2ga0ugmu3yzqmtxjuxnk
 ```
 
-Optional Lightning support (Lightning address):
+⚡ Optional Lightning support (Lightning address):
 
-⚡ `albatross@cake.cash`
+```text
+albatross@cake.cash
+```
 
 Voluntary donations only. Donations do not purchase goods, services, support,
 or a license. In the application, About → Credits includes copy buttons for
